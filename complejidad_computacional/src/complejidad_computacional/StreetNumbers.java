@@ -3,11 +3,13 @@ package complejidad_computacional;
 public class StreetNumbers {
 
 	public int constante(int n) {
+		if (n < 8)
+			return -1;
 
 		double nroCasa = Math.sqrt((long) n * (n + 1) / 2);
 		if (nroCasa == Math.floor(nroCasa))
 			return (int) nroCasa;
-		
+
 		return -1;
 	}
 
