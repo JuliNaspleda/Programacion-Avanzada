@@ -11,11 +11,11 @@ public class Main {
 		System.out.println(sn.cuadratica(332928));
 		*/
 		Integer[] numeros = {4,6,5,0,7,4,3,3,18,8,12};
-		Burbujeo.ordenar(numeros);
+		Ordenamiento.burbujeo(numeros);
 		System.out.println(Arrays.toString(numeros));
 		
 		String[] palabras = {"hola", "como", "estas"};
-		Burbujeo.ordenar(palabras);
+		Ordenamiento.burbujeo(palabras);
 		System.out.println(Arrays.toString(palabras));
 	}
 }
