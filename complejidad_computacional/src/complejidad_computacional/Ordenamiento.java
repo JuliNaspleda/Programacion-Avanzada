@@ -30,28 +30,41 @@ public class Ordenamiento {
 			array[indiceOrdenado + 1] = elemActual;
 		}
 	}
-	
+
 	public static <T extends Comparable<T>> void insercionConCentinela(T[] array) {
-		//busco el indice del minimo
+		// busco el indice del minimo
 		int indiceMin = 0;
 		for (int i = 1; i < array.length; i++) {
-			if(array[i].compareTo(array[indiceMin]) < 0)
+			if (array[i].compareTo(array[indiceMin]) < 0)
 				indiceMin = i;
 		}
-		//lo pongo primero para evitar preguntar por el desborde luego
+		// lo pongo primero para evitar preguntar por el desborde luego
 		T aux = array[0];
 		array[0] = array[indiceMin];
 		array[indiceMin] = aux;
-		
+
 		for (int i = 2; i < array.length; i++) {
 			int indiceOrdenado = i - 1;
 			T elemActual = array[i];
-			
+
 			while (elemActual.compareTo(array[indiceOrdenado]) < 0) {
 				array[indiceOrdenado + 1] = array[indiceOrdenado];
 				indiceOrdenado--;
 			}
 			array[indiceOrdenado + 1] = elemActual;
+		}
+	}
+
+	public static <T extends Comparable<T>> void seleccion(T[] array) {
+		for (int i = 0; i < array.length - 1; i++) {
+			int indiceMin = i;
+			for (int j = i + 1; j < array.length; j++) {
+				if (array[j].compareTo(array[indiceMin]) < 0)
+					indiceMin = j;
+			}
+			T aux = array[i];
+			array[i] = array[indiceMin];
+			array[indiceMin] = aux;
 		}
 	}
 }
