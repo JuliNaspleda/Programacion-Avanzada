@@ -14,7 +14,8 @@ public class Main {
 		//Integer[] numeros = {1, 4, 4, 4, 4};
 
 		//Ordenamiento.burbujeo(numeros);
-		Ordenamiento.qsort(numeros);
+		//Ordenamiento.qsort(numeros);
+		Ordenamiento.mergesort(numeros);
 		System.out.println(Arrays.toString(numeros));
 		
 		String[] palabras = {"hola", "como", "estas"};

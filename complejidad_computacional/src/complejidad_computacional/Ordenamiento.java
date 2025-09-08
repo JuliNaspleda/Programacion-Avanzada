@@ -32,6 +32,8 @@ public class Ordenamiento {
 	}
 
 	public static <T extends Comparable<T>> void insercionConCentinela(T[] array) {
+		if(array.length < 2)
+			return;
 		// busco el indice del minimo
 		int indiceMin = 0;
 		for (int i = 1; i < array.length; i++) {
@@ -77,7 +79,7 @@ public class Ordenamiento {
 		if (array.length < 2)
 			return;
 		qsortPivotMediana3(array, 0, array.length - 1);
-		//qsortPivotMedio(array, 0, array.length - 1);
+		// qsortPivotMedio(array, 0, array.length - 1);
 	}
 
 	private static <T extends Comparable<T>> void qsortPivotMediana3(T[] array, int izq, int der) {
@@ -100,7 +102,7 @@ public class Ordenamiento {
 
 		swap(array, med, der - 1);
 		T pivot = array[der - 1];
-		
+
 		int i = izq + 1;
 		int j = der - 2;
 
@@ -120,27 +122,80 @@ public class Ordenamiento {
 		qsortPivotMediana3(array, izq, i - 1);
 		qsortPivotMediana3(array, i + 1, der);
 	}
-	
+
 	public static <T extends Comparable<T>> void qsortPivotMedio(T[] A, int izq, int der) {
-        T pivot = A[(izq + der) / 2];
-        swap(A, (izq + der) / 2, der);
+		T pivot = A[(izq + der) / 2];
+		swap(A, (izq + der) / 2, der);
 
-        int i = izq;
-        int j = der - 1;
+		int i = izq;
+		int j = der - 1;
 
-        while (i <= j) {
-            while (i <= j && A[i].compareTo(pivot) < 0) i++;
-            while (i <= j && A[j].compareTo(pivot) > 0) j--;
-            if (i <= j) {
-                swap(A, i, j);
-                i++;
-                j--;
-            }
-        }
+		while (i <= j) {
+			while (i <= j && A[i].compareTo(pivot) < 0)
+				i++;
+			while (i <= j && A[j].compareTo(pivot) > 0)
+				j--;
+			if (i <= j) {
+				swap(A, i, j);
+				i++;
+				j--;
+			}
+		}
 
-        swap(A, der, i);
+		swap(A, der, i);
 
-        if (izq < i - 1) qsortPivotMedio(A, izq, i - 1);
-        if (i + 1 < der) qsortPivotMedio(A, i + 1, der);
-    }
+		if (izq < i - 1)
+			qsortPivotMedio(A, izq, i - 1);
+		if (i + 1 < der)
+			qsortPivotMedio(A, i + 1, der);
+	}
+
+	public static <T extends Comparable<T>> void mergesort(T[] array) {
+		if (array == null || array.length < 2)
+			return;
+		@SuppressWarnings("unchecked")
+		T[] aux = (T[]) java.lang.reflect.Array.newInstance(array.getClass().getComponentType(), array.length);
+		mergesort(array, aux, 0, array.length - 1);
+	}
+
+	private static <T extends Comparable<T>> void mergesort(T[] array, T[] aux, int izq, int der) {
+		if (izq >= der)
+			return;
+
+		int medio = izq + (der - izq) / 2;
+		mergesort(array, aux, izq, medio);
+		mergesort(array, aux, medio + 1, der);
+
+		merge(array, aux, izq, der, medio);
+
+	}
+
+	private static <T extends Comparable<T>> void merge(T[] array, T[] aux, int izq, int der, int medio) {
+
+		// copio la parte izquierda al array aux
+		for (int i = izq; i <= medio; i++) {
+			aux[i] = array[i];
+		}
+
+		// copio la parte derecha al array aux en orden inverso
+		int auxInd = medio + 1;
+		for (int j = der; j > medio; j--) {
+			aux[auxInd] = array[j];
+			auxInd++;
+		}
+
+		int i = izq;
+		int j = der;
+
+		// fusion
+		for (int k = izq; k <= der; k++) { //importante el <= para que el algoritmo sea estable
+			if (aux[i].compareTo(aux[j]) <= 0) {
+				array[k] = aux[i];
+				i++;
+			} else {
+				array[k] = aux[j];
+				j--;
+			}
+		}
+	}
 }
