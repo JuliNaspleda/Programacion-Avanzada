@@ -39,9 +39,10 @@ public class Ordenamiento {
 				indiceMin = i;
 		}
 		// lo pongo primero para evitar preguntar por el desborde luego
-		T aux = array[0];
-		array[0] = array[indiceMin];
-		array[indiceMin] = aux;
+		swap(array, 0, indiceMin);
+//		T aux = array[0];
+//		array[0] = array[indiceMin];
+//		array[indiceMin] = aux;
 
 		for (int i = 2; i < array.length; i++) {
 			int indiceOrdenado = i - 1;
@@ -62,9 +63,84 @@ public class Ordenamiento {
 				if (array[j].compareTo(array[indiceMin]) < 0)
 					indiceMin = j;
 			}
-			T aux = array[i];
-			array[i] = array[indiceMin];
-			array[indiceMin] = aux;
+			swap(array, i, indiceMin);
 		}
 	}
+
+	private static <T extends Comparable<T>> void swap(T[] array, int i, int j) {
+		T aux = array[i];
+		array[i] = array[j];
+		array[j] = aux;
+	}
+
+	public static <T extends Comparable<T>> void qsort(T[] array) {
+		if (array.length < 2)
+			return;
+		qsortPivotMediana3(array, 0, array.length - 1);
+		//qsortPivotMedio(array, 0, array.length - 1);
+	}
+
+	private static <T extends Comparable<T>> void qsortPivotMediana3(T[] array, int izq, int der) {
+		if (der - izq < 2) {
+			if (array[izq].compareTo(array[der]) > 0)
+				swap(array, izq, der);
+			return;
+		}
+
+		int med = izq + (der - izq) / 2;
+
+		// ordeno el primero, el del medio y el ultimo. la mediana de esos tres quedara
+		// en la posicion med
+		if (array[izq].compareTo(array[med]) > 0)
+			swap(array, izq, med);
+		if (array[izq].compareTo(array[der]) > 0)
+			swap(array, izq, der);
+		if (array[med].compareTo(array[der]) > 0)
+			swap(array, med, der);
+
+		swap(array, med, der - 1);
+		T pivot = array[der - 1];
+		
+		int i = izq + 1;
+		int j = der - 2;
+
+		while (i <= j) {
+			while (i <= j && array[i].compareTo(pivot) < 0)
+				i++;
+			while (i <= j && array[j].compareTo(pivot) > 0)
+				j--;
+			if (i <= j) {
+				swap(array, i, j);
+				i++;
+				j--;
+			}
+		}
+		swap(array, i, der - 1);
+
+		qsortPivotMediana3(array, izq, i - 1);
+		qsortPivotMediana3(array, i + 1, der);
+	}
+	
+	public static <T extends Comparable<T>> void qsortPivotMedio(T[] A, int izq, int der) {
+        T pivot = A[(izq + der) / 2];
+        swap(A, (izq + der) / 2, der);
+
+        int i = izq;
+        int j = der - 1;
+
+        while (i <= j) {
+            while (i <= j && A[i].compareTo(pivot) < 0) i++;
+            while (i <= j && A[j].compareTo(pivot) > 0) j--;
+            if (i <= j) {
+                swap(A, i, j);
+                i++;
+                j--;
+            }
+        }
+
+        swap(A, der, i);
+
+        if (izq < i - 1) qsortPivotMedio(A, izq, i - 1);
+        if (i + 1 < der) qsortPivotMedio(A, i + 1, der);
+    }
 }
