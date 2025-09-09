@@ -5,8 +5,8 @@ import java.util.Arrays;
 public class Main {
 	public static void main(String[] args) {
 		StreetNumbers sn = new StreetNumbers();
-		/*
 		System.out.println(sn.constante(65918161));
+		/*
 		System.out.println(sn.lineal(11309768));
 		System.out.println(sn.cuadratica(332928));
 		*/
@@ -21,5 +21,16 @@ public class Main {
 		String[] palabras = {"hola", "como", "estas"};
 		Ordenamiento.burbujeo(palabras);
 		System.out.println(Arrays.toString(palabras));
+		
+		
+		int[] array = {4,6,5,0,7,4,3,3,18,8,12};
+		//int[] array = {};
+		
+		int min = 5;
+		int max = 12;
+		System.out.println("Cantidad de numeros dentro del rango ("+ min + ", " + max + "): " + ContadorNumerosRango.contarEnArrayDesordenado(array, min, max));
+		
+		Arrays.sort(array);
+		System.out.println("Cantidad de numeros dentro del rango ("+ min + ", " + max + "): " + ContadorNumerosRango.contarEnArrayOrdenadoRec(array, min, max));
 	}
 }
