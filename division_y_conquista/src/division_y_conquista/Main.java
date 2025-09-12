@@ -13,6 +13,8 @@ public class Main {
 		
 		System.out.print("SUMA DE LOS ELEMENTOS DEL ARRAY: ");
 		System.out.println(EjSumarArray.sumarElementosDivYConq(array));
+		
+		System.out.println(EjPotencia.pow(2,4));
 	}
 	
 	
