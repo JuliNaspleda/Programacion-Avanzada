@@ -1,6 +1,8 @@
 package complejidad_computacional;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class Main {
 	public static void main(String[] args) {
@@ -32,5 +34,11 @@ public class Main {
 		
 		Arrays.sort(array);
 		System.out.println("Cantidad de numeros dentro del rango ("+ min + ", " + max + "): " + ContadorNumerosRango.contarEnArrayOrdenadoRec(array, min, max));
+		
+		List<Integer> arr = Arrays.asList(7, 2, 9, 4, 3, 8, 6, 5, 1,7,1,1,4);
+        System.out.println("Original: " + arr);
+
+        List<Integer> sorted = Ordenamiento.patienceSort(arr);
+        System.out.println("Ordenado: " + sorted);
 	}
 }
