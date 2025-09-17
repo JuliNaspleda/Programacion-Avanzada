@@ -193,8 +193,8 @@ public class Ordenamiento {
 		int j = der;
 
 		// fusion
-		for (int k = izq; k <= der; k++) { // importante el <= para que el algoritmo sea estable
-			if (aux[i].compareTo(aux[j]) <= 0) {
+		for (int k = izq; k <= der; k++) { 
+			if (aux[i].compareTo(aux[j]) <= 0) { // importante el <= para que el algoritmo sea estable
 				array[k] = aux[i];
 				i++;
 			} else {
