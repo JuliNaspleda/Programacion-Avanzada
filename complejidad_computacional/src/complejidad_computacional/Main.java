@@ -1,6 +1,5 @@
 package complejidad_computacional;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
