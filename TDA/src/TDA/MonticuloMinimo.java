@@ -3,11 +3,11 @@ package TDA;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Monticulo<T> {
+public class MonticuloMinimo<T> {
 	private List<Nodo> array;
 	private int cantElem;
 
-	public Monticulo() {
+	public MonticuloMinimo() {
 		this.array = new ArrayList<>();
 		this.cantElem = 0;
 		this.array.add(null);
@@ -41,19 +41,24 @@ public class Monticulo<T> {
 		}
 
 		T resultado = this.array.get(1).elemento;
-		Nodo padre = this.array.removeLast();
+		
+		Nodo padre = this.array.remove(this.cantElem);
+		this.array.set(1, padre);
 		this.cantElem--;
+		
 		Nodo hijoIzq;
 		Nodo hijoDer;
 		Nodo hijoMenor;
 		int posHijoMenor;
-		this.array.set(1, padre);
 		int posPadre = 1;
 		int posHijoIzq = posPadre * 2;
+		
 		if (posHijoIzq > this.cantElem) {
 			return resultado;
 		}
+		
 		int posHijoDer = posPadre * 2 + 1;
+		
 		if (posHijoDer > this.cantElem) {
 			hijoMenor = this.array.get(posHijoIzq);
 			posHijoMenor = posHijoIzq;
@@ -68,6 +73,7 @@ public class Monticulo<T> {
 				posHijoMenor = posHijoDer;
 			}
 		}
+		
 		while (hijoMenor.compareTo(padre) < 0) {
 			this.array.set(posPadre, hijoMenor);
 			this.array.set(posHijoMenor, padre);
