@@ -1,7 +1,11 @@
 package Tareas;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.PriorityQueue;
+import java.util.Set;
 
 import TDA.MonticuloMaximo;
 import TDA.MonticuloMinimo;
@@ -22,7 +26,7 @@ public class MisionReliquias {
 	public void agregarGemaConquistadores(Gema gema) {
 		this.cofreConquistadores.add(gema);
 	}
-
+/*
 	public List<Gema> obtenerGranTesoro(int cantGemas) {
 		if (cantGemas > (this.cofreGuardianes.size() + this.cofreConquistadores.size())) {
 			return null;
@@ -97,4 +101,48 @@ public class MisionReliquias {
 
 		return granTesoro;
 	}
+	*/
+	
+	//otra version
+	public List<Gema> obtenerGranTesoro(int n) {
+	    // Paso 1: eliminar duplicados (guardianes pisados por conquistadores)
+	    Set<Integer> poderesConquistadores = new HashSet<>();
+	    for (Gema g : cofreConquistadores) {
+	        poderesConquistadores.add(g.getPoder());
+	    }
+
+	    List<Gema> combinadas = new ArrayList<>();
+	    combinadas.addAll(cofreConquistadores);
+	    for (Gema g : cofreGuardianes) {
+	        if (!poderesConquistadores.contains(g.getPoder())) {
+	            combinadas.add(g);
+	        }
+	    }
+
+	    // Paso 2: min-heap para quedarnos con las n más poderosas
+	    PriorityQueue<Gema> heap = new PriorityQueue<>(
+	        Comparator.comparingInt(Gema::getPoder) // min-heap por poder
+	    );
+
+	    for (Gema g : combinadas) {
+	        if (heap.size() < n) {
+	            heap.offer(g);
+	        } else if (g.getPoder() > heap.peek().getPoder()) {
+	            heap.poll();
+	            heap.offer(g);
+	        }
+	    }
+
+	    // Paso 3: reconstruir en orden de aparición
+	    Set<Gema> seleccionadas = new HashSet<>(heap);
+	    List<Gema> resultado = new ArrayList<>();
+	    for (Gema g : combinadas) {
+	        if (seleccionadas.contains(g)) {
+	            resultado.add(g);
+	        }
+	    }
+
+	    return resultado;
+	}
+
 }

@@ -18,6 +18,15 @@ public class Main {
 		
 		List<Gema> granTesoro = mision.obtenerGranTesoro(4);
 		
-		System.out.println(granTesoro.toString());
+		System.out.println(granTesoro);
+		
+		Torneo torneo = new Torneo();
+		torneo.agregarParticipante(new Guerrero("Ragnar", 7));
+		torneo.agregarParticipante(new Guerrero("Kael", 4));
+		torneo.agregarParticipante(new Guerrero("Darius", 9));
+		torneo.agregarParticipante(new Guerrero("Ordan", 3));
+		
+		Guerrero campeon = torneo.jugar();
+		System.out.println("Campeon: " + campeon);
 	}
 }
