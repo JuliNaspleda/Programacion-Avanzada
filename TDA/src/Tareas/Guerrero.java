@@ -3,7 +3,14 @@ package Tareas;
 public class Guerrero {
 	private String nombre;
 	private int fuerza;
+	private String equipo;
 
+	public Guerrero(String nombre, int fuerza, String equipo) {
+		this.nombre = nombre;
+		this.fuerza = fuerza;
+		this.equipo = equipo;
+	}
+	
 	public Guerrero(String nombre, int fuerza) {
 		this.nombre = nombre;
 		this.fuerza = fuerza;
@@ -22,22 +29,24 @@ public class Guerrero {
 		return fuerza;
 	}
 
-	public Guerrero lucharCon(Guerrero otro) {
-		Guerrero vencedor;
-		if (this.fuerza > otro.fuerza) {
+	public ResultadoCombate lucharCon(Guerrero otro) {
+		ResultadoCombate resultado;
+		if (this.equipo != null && this.equipo.equals(otro.equipo)) {
+			resultado = ResultadoCombate.MISMO_EQUIPO;
+		} else if (this.fuerza > otro.fuerza) {
 			this.fuerza -= otro.fuerza;
 			otro.fuerza = 0;
-			vencedor = this;
+			resultado = ResultadoCombate.GANO;
 		} else if (this.fuerza < otro.fuerza) {
 			otro.fuerza -= this.fuerza;
 			this.fuerza = 0;
-			vencedor = otro;
+			resultado = ResultadoCombate.MURIO;
 		} else {
 			this.fuerza = 0;
 			otro.fuerza = 0;
-			vencedor = null;
+			resultado = ResultadoCombate.MURIERON_AMBOS;
 		}
-		return vencedor;
+		return resultado;
 	}
 
 }

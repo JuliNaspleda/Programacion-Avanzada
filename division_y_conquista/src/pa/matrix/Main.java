@@ -15,6 +15,4 @@ public class Main {
 		Neo neo = new Neo();
 		System.out.println(Arrays.toString(neo.buscarAgenteSmith(mat, 100)));
 	}
-	
-	
 }

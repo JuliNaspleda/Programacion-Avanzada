@@ -7,9 +7,54 @@ import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Set;
 
-import TDA.MonticuloMaximo;
-import TDA.MonticuloMinimo;
+//import TDA.MonticuloMaximo;
+//import TDA.MonticuloMinimo;
 
+
+/**
+ * Consigna
+En los días antiguos, cuando los dragones dominaban los cielos y los magos dictaban el destino de los reinos, existían dos cofres mágicos que guardaban gemas imbuidas de un poder ancestral:
+
+El Cofre de los Guardianes (g[]), protector de las tradiciones y la sabiduría antigua.
+El Cofre de los Conquistadores (c[]), fuente de ambición, gloria y dominio.
+
+Cada gema brilla con un color único que refleja la magnitud de su poder.
+
+La Tarea Sagrada
+El Consejo de Sabios te encomienda un destino ineludible:
+
+“Forja el Gran Tesoro Único: una colección de exactamente n gemas distintas, las más poderosas de entre ambos cofres.”
+
+Pero las piedras sagradas imponen sus reglas eternas:
+
+Las gemas del Cofre de los Conquistadores (c[]) tienen prioridad absoluta: Si un mismo poder aparece en ambos cofres, prevalece siempre la gema conquistadora.
+El orden de aparición de las gemas en sus cofres es inviolable.
+El Gran Tesoro debe contener las n gemas más poderosas y únicas entre ambos cofres.
+
+Ejemplo de Aventura
+
+Los cofres revelan sus tesoros:
+
+Cofre de los Guardianes (g[]) = [2, 5, 4, 7]
+2 → Gema de Zafiro Neblina
+5 → Gema de Esmeralda Antigua
+4 → Gema de Topacio Áureo
+7 → Gema de Amatista Celestial
+
+Cofre de los Conquistadores (c[]) = [7, 3, 5, 6]
+7 → Gema de Diamante Radiante
+3 → Gema de Jade Profundo
+5 → Gema de Rubí Carmesí
+6 → Gema de Ópalo de Fuego
+
+El Gran Tesoro Único debe contener las 4 gemas más poderosas y únicas de ambos cofres, respetando las prioridades:
+
+Del Cofre de los Conquistadores: Diamante Radiante (7), Rubí Carmesí (5), Ópalo de Fuego (6)
+Del Cofre de los Guardianes: Topacio Áureo (4)
+
+Resultado final: [Diamante Radiante, Rubí Carmesí, Ópalo de Fuego, Topacio Áureo]
+(en ese orden)
+ */
 public class MisionReliquias {
 	private List<Gema> cofreGuardianes;
 	private List<Gema> cofreConquistadores;

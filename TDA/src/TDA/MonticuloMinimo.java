@@ -101,6 +101,13 @@ public class MonticuloMinimo<T> {
 
 		return resultado;
 	}
+	
+	public T verMinimo() {
+		if(this.cantElem == 0) {
+			return null;
+		}
+		return this.array.get(1).elemento;
+	}
 
 	private class Nodo implements Comparable<Nodo> {
 		private T elemento;

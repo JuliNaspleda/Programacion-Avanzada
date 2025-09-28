@@ -101,6 +101,13 @@ public class MonticuloMaximo<T> {
 
 		return resultado;
 	}
+	
+	public T verMaximo() {
+		if(this.cantElem == 0) {
+			return null;
+		}
+		return this.array.get(1).elemento;
+	}
 
 	private class Nodo implements Comparable<Nodo> {
 		private T elemento;
