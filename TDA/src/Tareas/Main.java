@@ -1,5 +1,6 @@
 package Tareas;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class Main {
@@ -65,5 +66,12 @@ public class Main {
 
         List<Guerrero> campeones = torneo.jugarPorEquipos();
         System.out.println("Campeones: " + campeones);	
+        
+        System.out.println("--------MIN TO MAX HEAP--------");
+        
+        int[] minHeap = {0, 1, 3, 5, 7, 9, 11};
+        System.out.println("MinHeap: " + Arrays.toString(minHeap));
+        MinToMaxHeap.convertir(minHeap);
+        System.out.println("MaxHeap: " + Arrays.toString(minHeap));
 	}
 }
