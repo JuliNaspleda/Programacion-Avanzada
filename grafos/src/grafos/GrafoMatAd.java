@@ -1,24 +1,22 @@
 package grafos;
 
-public class GrafoMatAd<T> {
+public class GrafoMatAd {
 	private String[] nombresNodos;
-	private T[][] matrizAdyacencia; // FILA ES EL ORIGEN, COLUMNA ES EL DESTINO
+	private double[][] matrizAdyacencia; // FILA ES EL ORIGEN, COLUMNA ES EL DESTINO
+	private int[] predecesores; // Agregar como atributo de la clase
 	private int cantNodos;
-	private T valorNodosNoConexosDefault;
 
-	@SuppressWarnings("unchecked")
-	public GrafoMatAd(int cantidadNodos, String[] nombresNodos, T valorNodosNoConexosDefault) {
+	public GrafoMatAd(int cantidadNodos, String[] nombresNodos) {
 		this.cantNodos = cantidadNodos;
 		this.nombresNodos = new String[cantNodos];
-		this.valorNodosNoConexosDefault = valorNodosNoConexosDefault;
 		System.arraycopy(nombresNodos, 0, this.nombresNodos, 0, cantNodos);
 
-		this.matrizAdyacencia = (T[][]) new Object[cantNodos][cantNodos];
+		this.matrizAdyacencia = new double[cantNodos][cantNodos];
 
-		// Inicializar la matriz con el valor por defecto
+		// Inicializar la matriz con el valor por defecto (Double.MAX_VALUE)
 		for (int i = 0; i < cantNodos; i++) {
 			for (int j = 0; j < cantNodos; j++) {
-				this.matrizAdyacencia[i][j] = valorNodosNoConexosDefault;
+				this.matrizAdyacencia[i][j] = Double.MAX_VALUE;
 			}
 		}
 	}
@@ -32,7 +30,7 @@ public class GrafoMatAd<T> {
 		return -1;
 	}
 
-	public void agregarArista(String origen, String destino, T peso) {
+	public void agregarArista(String origen, String destino, double peso) {
 		int origInd = indiceDe(origen);
 		if (origInd == -1) {
 			throw new IllegalArgumentException("Origen inexistente");
@@ -46,7 +44,7 @@ public class GrafoMatAd<T> {
 		matrizAdyacencia[origInd][destInd] = peso;
 	}
 
-	public T obtenerPeso(String origen, String destino) {
+	public double obtenerPeso(String origen, String destino) {
 		int origInd = indiceDe(origen);
 		if (origInd == -1) {
 			throw new IllegalArgumentException("Origen inexistente");
@@ -58,6 +56,60 @@ public class GrafoMatAd<T> {
 		}
 
 		return matrizAdyacencia[origInd][destInd];
+	}
+
+	public double[] dijkstra(String origen) {
+		int origenIdx = indiceDe(origen);
+		if (origenIdx == -1) {
+			throw new IllegalArgumentException("Nodo origen inexistente");
+		}
+		int n = this.cantNodos;
+
+		double[] dist = new double[n];
+		boolean[] visitado = new boolean[n];
+		this.predecesores = new int[n];
+
+		// Inicialización
+		for (int i = 0; i < n; i++) {
+			dist[i] = Double.MAX_VALUE;
+			this.predecesores[i] = -1;
+		}
+
+		dist[origenIdx] = 0.0;
+
+		// Algoritmo de Dijkstra
+		for (int count = 0; count < n - 1; count++) {
+			// 1. Seleccionar el nodo no visitado con menor distancia
+			double minDist = Double.MAX_VALUE;
+			int w = -1;
+			for (int i = 0; i < n; i++) {
+				if (!visitado[i] && dist[i] < minDist) {
+					minDist = dist[i];
+					w = i;
+				}
+			}
+
+			if (w == -1)
+				break; // No quedan alcanzables
+
+			// 2. Marcar como visitado
+			visitado[w] = true;
+
+			// 3. Actualizar distancias a los vecinos
+			for (int v = 0; v < n; v++) {
+				double peso = matrizAdyacencia[w][v];
+				if (!visitado[v] && peso != Double.MAX_VALUE && dist[w] + peso < dist[v]) {
+					dist[v] = dist[w] + peso;
+					this.predecesores[v] = w;
+				}
+			}
+		}
+
+		return dist;
+	}
+
+	public int[] getPredecesores() {
+		return this.predecesores;
 	}
 
 	@Override
@@ -77,11 +129,19 @@ public class GrafoMatAd<T> {
 		// También verificar el ancho de los valores de la matriz
 		for (int i = 0; i < cantNodos; i++) {
 			for (int j = 0; j < cantNodos; j++) {
-				String valor = String.valueOf(matrizAdyacencia[i][j]);
-				if (valor.length() > anchoMax) {
-					anchoMax = valor.length();
+				// Convertir a String solo si NO es el valor máximo
+				if (matrizAdyacencia[i][j] != Double.MAX_VALUE) {
+					String valor = String.valueOf(matrizAdyacencia[i][j]);
+					if (valor.length() > anchoMax) {
+						anchoMax = valor.length();
+					}
 				}
 			}
+		}
+
+		// El guión ("-") debe caber
+		if (1 > anchoMax) {
+			anchoMax = 1;
 		}
 
 		// Dejar al menos 2 espacios de margen
@@ -100,8 +160,9 @@ public class GrafoMatAd<T> {
 			sb.append(String.format("%" + anchoMax + "s", nombresNodos[i]));
 			// Pesos de la fila
 			for (int j = 0; j < cantNodos; j++) {
-				T peso = matrizAdyacencia[i][j];
-				String celda = (peso == null || peso.equals(this.valorNodosNoConexosDefault)) ? "-" : peso.toString();
+				double peso = matrizAdyacencia[i][j];
+				// Comparamos el double con Double.MAX_VALUE
+				String celda = (peso == Double.MAX_VALUE) ? "-" : String.valueOf(peso);
 				sb.append(String.format("%" + anchoMax + "s", celda));
 			}
 			sb.append("\n");

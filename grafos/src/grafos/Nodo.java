@@ -1,15 +1,15 @@
 package grafos;
 
-public class Nodo<T> {
+public class Nodo {
 	private int id;
-	private T peso;
+	private double peso;
 
-	public Nodo(int id, T peso) {
+	public Nodo(int id, double peso) {
 		this.id = id;
 		this.peso = peso;
 	}
 
-	public T getPeso() {
+	public double getPeso() {
 		return this.peso;
 	}
 
